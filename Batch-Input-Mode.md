@@ -21,7 +21,7 @@ Batch input mode is started by using the command line option *-b* instead of *-i
 
 ### Simple Nial Script
 
-The following shows a simple (but corny) UNIX style multi-line Nial script in one file.
+The following shows a simple (but corny :-)) UNIX style multi-line Nial script in one file.
 
     #!/bin/sh
     nial -b -- $* <<EOF
