@@ -25,6 +25,9 @@ The following shows a simple (but corny :-)) UNIX style multi-line Nial script i
 
     #!/bin/sh
     nial -b -- $* <<EOF
+
+    # This is a simple Nial script. It can be extended with loaddefs or 
+    # library statements and use all of Nial's primitives, operators etc.
     
     write 'Merry Christmas';
     i := 0;
@@ -34,5 +37,6 @@ The following shows a simple (but corny :-)) UNIX style multi-line Nial script i
     end
     EOF
 
+The script can be saved in a file, e.g. *hohoho*, made executable using *chmod +x hohoho* and run as a standalone program.
 
     
