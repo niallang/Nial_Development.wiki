@@ -39,4 +39,12 @@ The following shows a simple (but corny :-)) UNIX style multi-line Nial script i
 
 The script can be saved in a file, e.g. *hohoho*, made executable using *chmod +x hohoho* and run as a standalone program.
 
+### Emacs Integration
+
+The Emacs mode developed and contributed by *tangentstorm* has been modified to use the batch mode flag. 
+
+With this it is possible to develop Nial code in a more flexible manner. You can edit your code in emacs with syntax highliting and experiment by sending portions of the code to a Nial interpreter as you develop.
+
+
+
     
