@@ -74,12 +74,12 @@ unless it is terminated by ';' in which case it is the fault *?noexpr*.
 
 Expressions (*exp*) can be broken down into groups
 
-**Primary Expressions (*pexp*)**
+**Primary Expressions**
 
     var                                  value of a variable   
     named-expr                           evaluation of a named expression
     (exp)                                parenthesised expression
-    int, real, bool, char
+    int, real, bool, char                homogeneous array of one of these types
     [exp,...]                            vector
     !exp                                 expression cast
     !opn                                 operation cast
