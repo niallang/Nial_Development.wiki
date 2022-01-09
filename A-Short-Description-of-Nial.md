@@ -27,6 +27,8 @@ Homogeneous arrays of type boolean, integer, real, and character are packed for 
 
 Vectors of chars can be called strings.
 
+In Nial there is only one empty array.
+
 
 ## Scope
 
@@ -80,13 +82,13 @@ Expressions (*exp*) can be broken down into groups
     named-expr                           evaluation of a named expression
     (exp)                                parenthesised expression
     int, real, bool, char                homogeneous array of one of these types
-    [exp,...]                            vector
+    [exp,...]                            vector, [] is the null vector and x[1] is a singleton vector
     !exp                                 expression cast
     !opn                                 operation cast
 
 Casts return the Nial internal form (array) of an expression or operator. An expression cast can later be evaluated with the *eval* operator (eval exp-cast) while an operater cast can be applied to arguments by *apply* (opn-cast apply exp).
 
-A sequence of primary expressions separated by spaces is called a strand e.g. 
+A sequence of primary expressions separated by spaces of length greater than one is called a strand e.g. 
 
     1 2 (3*4) pi 
 
