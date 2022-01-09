@@ -4,7 +4,7 @@ The following items have been added to Nial
 
 The order is most recent first
 
-- [[Batch Input Mode]] 30/12/2021
+- [[Updated Input Modes]] 30/12/2021
 
 
 ## Changes to Niallib
