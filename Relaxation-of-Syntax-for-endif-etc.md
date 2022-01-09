@@ -1,0 +1,1 @@
+The Nial parser has been changed to allow **endif**, **endwhile**, **endfor**, **endrepeat**, and **endcase** to be replaced by **end**. 
