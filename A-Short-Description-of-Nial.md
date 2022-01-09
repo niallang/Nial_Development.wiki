@@ -1,15 +1,7 @@
-## A Brief Comparison with APL
+# Nial
 
-If you are coming from APL then Nial Isn't ApL.
-
-APL is Iverson notation applied to an array data model. 
-
-Nial borrows more from Lisp and Functional programming and combines
-that with a data model of nested arrays. APL allows an operator
-to have a different behaviour in a monadic or diadic context. In
-Nial an operator can be used in either an infix form (x opn y)
-or a prefix form (opn x) and has the same behaviour in both contexts with
-the infix form being 'opn [x,y]'.
+The design of Nial borrows from Lisp and Functional programming and combines
+that with a data model of nested arrays. 
 
 ## Arrays
 
@@ -100,12 +92,24 @@ Block expressions create a local context and allow for *local* and *nonlocal* va
 
 ## Operators and Transformers
 
-Nial has a large number of builtin operators for 
-- creating and manipulating arrays (shape,
-  reshape, transpose, lower, raise), 
-- maths (+, -, /, reciprocal,
-- I/O
+Nial operators fall into 4 groups 
+
+- Builtin operators coded in C
+- Operators written in Nial using Nial's lambda form
+- Vectors of operators called an *atlas*
+- Applications of a transformer (a higher order function) to an existing operator
  
+## A Brief Comparison with APL
+
+If you are coming from APL then Nial Isn't ApL.
+
+APL is Iverson notation applied to an array data model. 
+
+While APL and J allow an operator to have a different behaviour in a monadic or diadic context Nial
+syntax allows an operator to be used in either an infix form (x opn y)
+or a prefix form (opn x) but has the same behaviour in both contexts with
+the infix form being 'opn [x,y]'.
+
 If you look at Nial operators as taking 1 argument with no
 preconceptions of monadic or dyadic and x, y etc are single expressions
 or strands of expressions then
@@ -113,7 +117,7 @@ or strands of expressions then
   x fn y -is- f [x;y]                  by convention
   fn x y z ... -is- fn [x,y,z,...]     strand is the single arg
   [fn1,fn2,...] x  -is- [fn1 x, fn2 x, ...]   atlas
-w
+
 atlases are functions and so can be composed and nested with
 other functions (including atlases) e.g. average is
 
