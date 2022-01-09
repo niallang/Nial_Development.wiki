@@ -1,6 +1,4 @@
-#  Batch Input Mode
-
-## Overview
+# Changes to Input Mode
 
 Classic Nial has two basic modes of input, interactive terminal input and file input (using *loaddefs*).
 
@@ -8,7 +6,19 @@ In the interactive terminal mode Nial reads and evaluates one line at a time fro
 
 In the *loaddefs* mode Nial reads lines from a file and groups them into blocks terminated by lines of whitespace characters and evaluates the blocks one at time.
 
-The batch input mode is a combination of these two approaches and is aimed at reading Nial from the standard input in a non-interactive mode.
+
+## Updated Interactive Mode
+
+The standard interactive mode has been enhanced to allow for multi-line input.
+
+Entering the bang character (!) on a line by itself switches the input mode into multi-line input which is terminated by a single blank line.
+
+The collected lines are joined together and submitted to the interpreter for evaluation as though they were a single line.
+
+
+## Batch Input Mode
+
+The batch input mode is a combination of the *interactive* and *loaddefs* approaches and is aimed at reading Nial from the standard input in a non-interactive mode.
 
 The goals are 
 
@@ -39,11 +49,7 @@ The following shows a simple (but corny :-)) UNIX style multi-line Nial script i
 
 The script can be saved in a file, e.g. *hohoho*, made executable using *chmod +x hohoho* and run as a standalone program.
 
-### Emacs Integration
 
-The Emacs mode developed and contributed by *tangentstorm* has been modified to use the batch mode flag. 
-
-With this it is possible to develop Nial code in a more flexible manner. You can edit your code in emacs with syntax highliting and experiment by sending portions of the code to a Nial interpreter as you develop.
 
 
 
