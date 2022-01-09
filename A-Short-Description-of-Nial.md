@@ -3,23 +3,30 @@
 The design of Nial borrows from Lisp and Functional programming and combines
 that with a data model of nested arrays. 
 
-## Arrays
+This doc is intended to give a quick introduction to Nial and to complement the online Nial dictionary.
 
-Arrays have type, dimension/valence, and shape. Dimension 0 objects
-are scalars, dimension 1 are lists/vectors, higher dimension arrays
-are just arrays.
+## Array Data Model
 
-The available data types are 
+Arrays have type, dimension/valence, and shape. 
+
+- Dimension 0 objects are called scalars
+- Dimension 1 are called lists/vectors
+- Higher dimension arrays are just called arrays.
+
+The available data types of array elements are 
 
 - boolean: l (true), o (false), lol (packed array of 3 bools)
 - integer: 123, -456 (64 or 32 bits depending on implementation) 
 - real: 3.14159, 2.34e10 (64 bit double) 
-- character: `a, `|, char 10 (8 bit)
+- character: \`a, \`|, char 10 (8 bit)
 - phrase: "abc, "_123 (symbol)
 - fault: ?no_way, ??way  (exceptions)
 - array: [1,2,3,4], 1 2 3 4 (strand form), [1, "abc, 3 4 5, [5.33]], 3 4 5 reshape tell 60
 
 Homogeneous arrays of type boolean, integer, real, and character are packed for efficiency.
+
+Vectors of chars can be called strings.
+
 
 ## Scope
 
@@ -39,10 +46,27 @@ The role is one of
 - operation (behaviour is function)
 - transformer (behaviour is a form of HOF). 
 
+## Assignment and Definition
+
+Assignment is used to give a variable a value or to change it 
+
+   y := 20
+   x := 123 + y
+
+the RHS is evaluated in the current environment/scope and that value assigned to the LHS variable. If the variable is undefined at the time it is automatically defined in the current scope. 
+
+Definition is used to associate an expression, operator, or transformer with an identifier.
+
+    x is 1+y                           expression definition (1+y is not evaluated)
+    two_times is op x (2*x)            explicit operator definition (op is Nial's lambda)
+    hook is tr f g h (f[g,h])          tacit transformer (HOF) definition
+
+For operators and transformers the definition can be explicit or tacit.
 
 ## Expressions and Strands
 
-Nial is an expression oriented language and all expression return a value.
+Nial is an expression oriented language and all expressions return a value.
+
 Along with the expression there is the expression sequence (*exp-seq*) which takes the form
 of a sequence of expressions separated and optionally terminated by the character
 ';'. The value of an expression sequence is the value of the last expression 
@@ -57,8 +81,12 @@ Expressions (*exp*) can be broken down into groups
     (exp)                                parenthesised expression
     int, real, bool, char
     [exp,...]                            vector
+    !exp                                 expression cast
+    !opn                                 operation cast
 
-A sequence of primary expressions separated by spaces is called a strand e.g.
+Casts return the Nial internal form (array) of an expression or operator. An expression cast can later be evaluated with the *eval* operator (eval exp-cast) while an operater cast can be applied to arguments by *apply* (opn-cast apply exp).
+
+A sequence of primary expressions separated by spaces is called a strand e.g. 
 
     1 2 (3*4) pi 
 
@@ -97,78 +125,18 @@ Nial operators fall into 4 groups
 - Builtin operators coded in C
 - Operators written in Nial using Nial's lambda form
 - Vectors of operators called an *atlas*
-- Applications of a transformer (a higher order function) to an existing operator
- 
-## A Brief Comparison with APL
+- Applications of a transformer (a higher order function) to an existing operation
 
-If you are coming from APL then Nial Isn't ApL.
+Nial has a large collection of builtin operators and transformers as described in the Nial dictionary.
 
-APL is Iverson notation applied to an array data model. 
+Operators can be composed, curried and modified by transformers. Since a vector of functions is a function
+we can write
 
-While APL and J allow an operator to have a different behaviour in a monadic or diadic context Nial
-syntax allows an operator to be used in either an infix form (x opn y)
-or a prefix form (opn x) but has the same behaviour in both contexts with
-the infix form being 'opn [x,y]'.
+    average is /[+,tally]
 
-If you look at Nial operators as taking 1 argument with no
-preconceptions of monadic or dyadic and x, y etc are single expressions
-or strands of expressions then
+which is the composition of division with the atlas of addition and element count. 
 
-  x fn y -is- f [x;y]                  by convention
-  fn x y z ... -is- fn [x,y,z,...]     strand is the single arg
-  [fn1,fn2,...] x  -is- [fn1 x, fn2 x, ...]   atlas
+The Nial version of *lambda/DFN* is *operator* (or more concisely *op*) which takes the form
 
-atlases are functions and so can be composed and nested with
-other functions (including atlases) e.g. average is
+    op x ((+ x)/tally x) 
 
-  /[+,tally]
-
-This is just function composition in a tacit form.
-
-Nial doesn't have conventions on verb trains such as the 'hook', its
-functional and doesn't need them. Just write f[g,h], a composition
-of two functions for the hook.
-
-If you want to formalise this Nial has a form of HOF called a transformer so
-in a tacit style you can write
-
-  hook is tr f g h (f[g,h])
-
-then you can write
-
-     average is hook[/,+,tally]
-
-If you prefer a non-tacit style then you can write
-
-   hook is tr f g h op x { (g x) f (h x) }
-
-OP is Nial's lambda.
-
-Nial has multiple assignment
-
-   x y z := tell 3
-
-So in a sense you can write an operator with multiple arguments as
-
-   op x y z { .... }
-
-or as
-
-  op args { x y z := args; ... }
-
-The interpreter will handle the first form more efficiently.
-
--------
-
-IS is not the same as := (gets). One is a definition, the other
-an assignment. For example
-
-  x := 10
-
-  a := 1 + x            
-
-  b is (1+x)   
-
-
-a is now 21 and will stay that way until reassigned however b
-is 1+x whatever x is an
