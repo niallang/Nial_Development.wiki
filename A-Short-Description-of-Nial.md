@@ -15,7 +15,7 @@ The available data types are
 - integer: 123, -456 (64 or 32 bits depending on implementation) 
 - real: 3.14159, 2.34e10 (64 bit double) 
 - character: `a, `|, char 10 (8 bit)
-- phrase: "abc, _123 (symbol)
+- phrase: "abc, "_123 (symbol)
 - fault: ?no_way, ??way  (exceptions)
 - array: [1,2,3,4], 1 2 3 4 (strand form), [1, "abc, 3 4 5, [5.33]], 3 4 5 reshape tell 60
 
