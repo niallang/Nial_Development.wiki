@@ -4,7 +4,8 @@ The following items have been added to Nial
 
 The order is most recent first
 
-- [[Updated Input Modes]] 30/12/2021
+- [[Updated Input Modes]]
+- [[Relaxation of Syntax for endif etc]]
 
 
 ## Changes to Niallib
