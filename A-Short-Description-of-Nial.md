@@ -142,3 +142,4 @@ The Nial version of *lambda/DFN* is *operator* (or more concisely *op*) which ta
 
     op x ((+ x)/tally x) 
 
+## Parsing a Nial Statement
