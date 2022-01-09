@@ -66,15 +66,15 @@ and is identical to the vector
 
     [1,2,3*4,pi]
 
-**Operation Application (*op-exp)**
+**Operation Application**
 
     opn x                                operator application
     x := y                               assignment, same as: x gets y
     x opn y                              by convention this is opn[x,y]
     opn strand                           strand is the single arg
-    [opn1,opn2,...]                      an alas x [opn1 x, opn2 x, ...]
+    [opn1,opn2,...] exp                  an alas [opn1 x, opn2 x, ...]
 
-**ControlExpressions**
+**Control Expressions**
 
     if exp then esp-seq elseif exp then exp-seq else exp-seq end
     for var with exp do exp-seq end
