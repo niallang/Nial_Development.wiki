@@ -13,6 +13,8 @@ The standard interactive mode has been enhanced to allow for multi-line input.
 
 Entering the bang character (!) on a line by itself switches the input mode into multi-line input which is terminated by a single blank line.
 
+This mode can also be used to better integrate Nial into an existing IDE.
+
 The collected lines are joined together and submitted to the interpreter for evaluation as though they were a single line.
 
 
