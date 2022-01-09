@@ -21,7 +21,7 @@ The available data types of array elements are
 - character: \`a, \`|, char 10 (8 bit)
 - phrase: "abc, "_123 (symbol)
 - fault: ?no_way, ??way  (exceptions)
-- array: [1,2,3,4], 1 2 3 4 (strand form), [1, "abc, 3 4 5, [5.33]], 3 4 5 reshape tell 60
+- array: [1,2,3,4], 1 2 3 4 (strand form), [1, "abc, 3 4 5, [5.33]], 3 4 5 reshape tell 60 (a 3 dimensional array with 60 elements)
 
 Homogeneous arrays of type boolean, integer, real, and character are packed for efficiency.
 
@@ -50,14 +50,14 @@ The role is one of
 
 Assignment is used to give a variable a value or to change it 
 
-   y := 20
-   x := 123 + y
+    y := 20
+    x := 123 + y
 
-the RHS is evaluated in the current environment/scope and that value assigned to the LHS variable. If the variable is undefined at the time it is automatically defined in the current scope. 
+the RHS is evaluated in the current environment/scope and that value assigned to the LHS variable. If the variable is undefined at the time it is automatically defined in the current scope. The value of the whole expression is the value of the RHS.
 
 Definition is used to associate an expression, operator, or transformer with an identifier.
 
-    x is 1+y                           expression definition (1+y is not evaluated)
+    x is 1+y                           expression definition (1+y is evaluated when x is referenced, not at definition time)
     two_times is op x (2*x)            explicit operator definition (op is Nial's lambda)
     hook is tr f g h (f[g,h])          tacit transformer (HOF) definition
 
