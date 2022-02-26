@@ -4,6 +4,7 @@ The following items have been added to Nial
 
 The order is most recent first
 
+- [[Case Alternates]]
 - [[Updated Input Modes]]
 - [[Relaxation of Syntax for endif etc]]
 
