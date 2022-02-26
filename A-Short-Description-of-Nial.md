@@ -102,7 +102,7 @@ and is identical to the vector
     x := y                               assignment, same as: x gets y
     x opn y                              by convention this is opn[x,y]
     opn strand                           strand is the single arg
-    [opn1,opn2,...] exp                  an alas [opn1 x, opn2 x, ...]
+    [opn1,opn2,...] exp                  an atlas [opn1 x, opn2 x, ...]
 
 **Control Expressions**
 
